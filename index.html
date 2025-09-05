@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: rgb(36, 36, 36);
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 40px;
+            font-weight: bold;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        #rechnerRahmen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: rgb(27, 27, 27);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .number, .operator {
+            width: 60px;
+            height: 60px;
+            margin: 5px;
+            font-size: 24px;
+            cursor: pointer;
+            background-color: rgb(36, 36, 36);
+            border-radius: 50%;
+            border: none;
+            color: rgb(183, 182, 182);
+            font-weight: bold;
+            box-shadow: inset 0 0 10px 5px rgba(0,0,0,0.7);
+        }
+
+        .operator {
+            background-color: rgb(47, 47, 47);
+        }
+
+        .number:hover, .operator:hover {
+            background-color: rgb(56, 56, 56);
+            scale: 1.1;
+            transition: all 0.3s;
+        }
+
+        p {
+            margin: 20px;
+            font-size: 48px;
+            min-width: 240px;
+            max-width: 240px;
+            min-height: 60px;
+            text-align: right;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: rgb(56, 56, 56);
+            color: white;
+            overflow-x: auto;
+            white-space: nowrap;
+            overflow: hidden;
+            box-shadow: inset 0 0 5px 5px rgba(0,0,0,0.7);
+        }
+    </style>
+</head>
+<body>
+    <div id="rechnerRahmen">
+        <p id="rechnungsP">0</p>
+        <div>
+            <br>
+            <button class="operator" onclick="deleteFunc();">←</button>
+            <button class="number" onclick="add(1);">1</button>
+            <button class="number" onclick="add(2);">2</button>
+            <button class="number" onclick="add(3);">3</button>
+            <br>
+            <button class="operator" onclick="add('Math.sqrt(');">√</button>
+            <button class="number" onclick="add(4);">4</button>   
+            <button class="number" onclick="add(5);">5</button>
+            <button class="number" onclick="add(6);">6</button>
+            <br>
+            <button class="operator" onclick="add(Math.PI);">π</button>
+            <button class="number" onclick="add(7);">7</button>
+            <button class="number" onclick="add(8);">8</button>
+            <button class="number" onclick="add(9);">9</button>
+            <br>    
+            <button class="operator" onclick="add('(');">(</button>
+            <button class="number" onclick="add(0);">0</button>
+            <button class="operator" onclick="add('+');">+</button>
+            <button class="operator" onclick="add('-');">-</button>
+            <br>
+            
+            <button class="operator" onclick="add(')');">)</button>
+            <button class="operator" onclick="add('*');">*</button>
+            <button class="operator" onclick="add('/');">/</button>
+            <button class="operator" onclick="calculate();">=</button>
+            <br>
+            <button class="operator" onclick="clearALL();">C</button>
+        </div>
+    </div>
+
+    <script>
+        const rechnungsP = document.getElementById('rechnungsP');
+        let currentInput = '0';
+        function add(value) {
+            currentInput += value;
+            rechnungsP.textContent = currentInput;
+            rechnungsP.scrollLeft = rechnungsP.scrollWidth; // <-- automatisch nach rechts scrollen
+        }
+
+        function calculate() {
+            try {
+                const result = eval(currentInput);
+                rechnungsP.textContent = result;
+                currentInput = result.toString(); // Update currentInput to the result
+            } catch (error) {
+                rechnungsP.textContent = 'Error';
+                currentInput = ''; // Reset currentInput on error
+            }
+        }
+
+        function deleteFunc() {
+            if (currentInput.length > 0) {
+                currentInput = currentInput.slice(0, -1); 
+                rechnungsP.textContent = currentInput; 
+            } else {
+                rechnungsP.textContent = ''; 
+            }
+        }
+         function clearALL() {
+            currentInput = '';
+            rechnungsP.textContent = '';
+         }
+
+    </script>
+</body>
+</html>
